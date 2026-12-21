@@ -1,0 +1,112 @@
+{
+  "modelo": "XGBoost",
+  "features": [
+    "rr_pre_rel",
+    "rr_pos_rel",
+    "rr_pre_pos",
+    "rr_local_rel",
+    "rr_pre_reg",
+    "rr_pos_reg",
+    "amp_r",
+    "amp_max_qrs",
+    "amp_min_qrs",
+    "amp_pp_qrs",
+    "amp_p",
+    "amp_t_max",
+    "amp_t_min",
+    "largura_qrs_ms",
+    "energia_qrs",
+    "area_abs_qrs",
+    "media",
+    "desvio",
+    "assimetria",
+    "curtose",
+    "corr_mediana_reg",
+    "amp_pp_qrs_rel",
+    "largura_qrs_ms_rel",
+    "energia_qrs_rel"
+  ],
+  "params": {
+    "max_depth": 2,
+    "n_estimators": 500
+  },
+  "pesos_classe": [
+    1.0,
+    1.5,
+    0.5,
+    0.75
+  ],
+  "cv_ds1": {
+    "f1_macro": 0.56,
+    "recall_N": 0.928,
+    "recall_S": 0.499,
+    "recall_V": 0.933,
+    "recall_F": 0.261
+  },
+  "ds2": {
+    "N": {
+      "precision": 0.9719588508580639,
+      "recall": 0.9273582558744374,
+      "f1-score": 0.9491348880273133,
+      "support": 44217.0
+    },
+    "S": {
+      "precision": 0.245850622406639,
+      "recall": 0.5163398692810458,
+      "f1-score": 0.33309908643710473,
+      "support": 1836.0
+    },
+    "V": {
+      "precision": 0.9150676313306071,
+      "recall": 0.9036968002485244,
+      "f1-score": 0.9093466708346358,
+      "support": 3219.0
+    },
+    "F": {
+      "precision": 0.018306636155606407,
+      "recall": 0.020618556701030927,
+      "f1-score": 0.019393939393939394,
+      "support": 388.0
+    },
+    "accuracy": 0.9035440998791784,
+    "macro avg": {
+      "precision": 0.5377959351877291,
+      "recall": 0.5920033705262596,
+      "f1-score": 0.5527436461732483,
+      "support": 49660.0
+    },
+    "weighted avg": {
+      "precision": 0.9339748677247524,
+      "recall": 0.9035440998791784,
+      "f1-score": 0.9165158890153802,
+      "support": 49660.0
+    }
+  },
+  "ds2_f1_macro": 0.5527436461732483,
+  "ds2_matriz": [
+    [
+      41005,
+      2724,
+      155,
+      333
+    ],
+    [
+      867,
+      948,
+      18,
+      3
+    ],
+    [
+      39,
+      178,
+      2909,
+      93
+    ],
+    [
+      277,
+      6,
+      97,
+      8
+    ]
+  ]
+}
