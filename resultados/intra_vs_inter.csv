@@ -1,0 +1,5 @@
+modelo,divisao,acuracia,F1 macro,rec N,rec S,rec V,rec F
+XGBoost,intra-paciente,0.9558,0.7768,0.9551,0.9582,0.9712,0.8978
+XGBoost,inter-paciente (DS2),0.9083,0.5496,0.934,0.4395,0.9295,0.018
+CNN 1D,intra-paciente,0.9796,0.8627,0.9987,0.7349,0.865,0.6908
+CNN 1D,inter-paciente (DS2),0.8689,0.468,0.8953,0.2451,0.9618,0.0412
