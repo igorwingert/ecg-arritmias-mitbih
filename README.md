@@ -94,7 +94,7 @@ Com os batimentos misturados, a CNN parece quase perfeita. Com pacientes novos, 
 **Local**
 
 ```bash
-git clone https://github.com/<seu-usuario>/ecg-arritmias-mitbih.git
+git clone https://github.com/igorwingert/ecg-arritmias-mitbih.git
 cd ecg-arritmias-mitbih
 pip install -r requirements.txt
 jupyter notebook
@@ -105,7 +105,7 @@ Rode os notebooks na ordem (01 → 04). O 01 baixa a base do PhysioNet automatic
 **Google Colab**
 
 ```python
-!git clone https://github.com/<seu-usuario>/ecg-arritmias-mitbih.git
+!git clone https://github.com/igorwingert/ecg-arritmias-mitbih.git
 %cd ecg-arritmias-mitbih/notebooks
 !pip install -q wfdb shap
 ```
