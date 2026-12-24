@@ -4,7 +4,7 @@
 
 Projeto final do Bootcamp de Aprendizado de Máquina do LAMIA (UTFPR) — Igor Gabriel Wingert
 
-> 🎥 Pitch (3 min): _[link do vídeo]_
+> 🎥 Pitch (3 min): [pitch/pitch_ecg_arritmias.mp4](pitch/pitch_ecg_arritmias.mp4)
 
 ---
 
@@ -19,9 +19,9 @@ Um Holter de 24 h registra cerca de 100 mil batimentos, e analisar isso à mão 
 | **V** | ectópico ventricular (ex.: extrassístole ventricular) | ~7% |
 | **F** | fusão de normal com ventricular | ~0,8% |
 
-O ponto central é **como avaliar**. Muitos trabalhos relatam mais de 99% de acurácia, mas sorteiam os batimentos entre treino e teste, então o mesmo paciente aparece dos dois lados. Aqui o teste é feito em **pacientes que o modelo nunca viu** (divisão DS1/DS2 de de Chazal et al., 2004), que é o cenário real de uso.
+O ponto central é **como avaliar**. Muitos trabalhos relatam mais de 99% de acurácia, mas sorteiam os batimentos entre treino e teste, então o mesmo paciente aparece dos dois lados. Aqui treino e teste são separados **por registro** (divisão DS1/DS2 de de Chazal et al., 2004), que é bem mais próximo do uso real.
 
-## Resultados (DS2, 22 pacientes nunca vistos)
+## Resultados (DS2, 22 registros fora do treino)
 
 | Modelo | F1 macro | F1 macro (N, S, V) | Acurácia | Recall N | Recall S | Recall V | Recall F |
 |---|---|---|---|---|---|---|---|
@@ -29,7 +29,9 @@ O ponto central é **como avaliar**. Muitos trabalhos relatam mais de 99% de acu
 | CNN 1D (sinal + RR) | 0,472 | 0,622 | 89,3% | 0,927 | 0,138 | **0,957** | 0,046 |
 | **Ensemble (média das probabilidades)** | **0,572** | **0,753** | **90,7%** | **0,930** | **0,559** | 0,895 | 0,046 |
 
-Metas da proposta: recall V ≥ 0,85 ✔ · recall S ≥ 0,50 ✔ · F1 macro ≥ 0,60 ✘ (0,572)
+Metas da proposta: recall V ≥ 0,85 ✔ · recall S ≥ 0,50 ✔ (com ressalva, ver abaixo) · F1 macro ≥ 0,60 ✘ (0,572)
+
+> **Ressalva sobre o recall de S:** duas features de RR (`rr_pre_reg` e `rr_pos_reg`) foram criadas depois de analisar erros do próprio DS2. Sem elas, o F1 macro do XGBoost na validação do DS1 não muda (0,561 sem, 0,560 com), mas no DS2 o recall de S cai de 0,516 para 0,289. A comparação está no fim do notebook 02.
 
 ![comparação](figuras/04_comparacao_modelos.png)
 
@@ -65,11 +67,11 @@ Com os batimentos misturados, a CNN parece quase perfeita. Com pacientes novos, 
 ## Metodologia
 
 1. **Dados**: MIT-BIH Arrhythmia Database (PhysioNet), canal MLII, 360 Hz. Os 4 registros com marcapasso (102, 104, 107, 217) foram removidos.
-2. **Divisão**: DS1 (22 registros, ~51 mil batimentos) para treino e validação; DS2 (22 registros, ~50 mil batimentos) só para o teste final.
+2. **Divisão**: DS1 (22 registros, ~51 mil batimentos) para treino e validação; DS2 (22 registros, ~50 mil batimentos) para o teste. Os registros 201 (DS1) e 202 (DS2) são do mesmo paciente. Sem o 202, o F1 macro do ensemble vai de 0,572 para 0,577.
 3. **Pré-processamento**: passa-banda Butterworth de 0,5 a 40 Hz (ida e volta), janela de 0,7 s (252 amostras) centrada no pico R anotado, z-score por batimento, intervalos RR (anterior, posterior, média local dos últimos 10 e média do registro) e mapeamento para as classes AAMI.
 4. **XGBoost**: 24 features (6 RR relativos, amplitudes, largura e energia do QRS, estatísticas, correlação com o batimento mediano do próprio registro e medidas relativas ao registro). Árvores rasas (profundidade 2, 500 árvores) e `sample_weight` balanceado.
 5. **CNN 1D**: 3 blocos de (Conv1D + BatchNorm + ReLU) ×2 + MaxPooling, GlobalAveragePooling, os 6 RR relativos concatenados antes da camada densa e saída softmax. Pesos de classe (raiz do balanceado) e augmentation leve (escala ±10% e ruído).
-6. **Escolhas sem olhar o teste**: features, profundidade, número de épocas, pesos por classe e peso do ensemble foram escolhidos com validação cruzada **por paciente** dentro do DS1 (`GroupKFold` pelo registro). O DS2 foi usado só na avaliação final.
+6. **Validação**: profundidade, número de épocas, pesos por classe e peso do ensemble foram escolhidos com validação cruzada **por paciente** dentro do DS1 (`GroupKFold` pelo registro). A exceção são as duas features de RR citadas na ressalva acima, criadas depois de olhar erros do DS2.
 
 ## Estrutura
 
@@ -86,6 +88,7 @@ Com os batimentos misturados, a CNN parece quase perfeita. Com pacientes novos, 
 ├── modelos/           # xgboost.json e cnn1d.keras treinados no DS1
 ├── resultados/        # métricas (json/csv) e probabilidades salvas
 ├── figuras/           # todas as figuras geradas pelos notebooks
+├── pitch/             # vídeo do pitch
 └── requirements.txt
 ```
 
